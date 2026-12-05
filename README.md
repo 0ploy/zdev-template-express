@@ -1,15 +1,8 @@
 # zdev Express Template
 
-A starter template for [zdev](https://github.com/0ploy/zdev) that creates an Express.js project with a working local development environment.
+[Express](https://expressjs.com) is a minimal web framework for Node.js. This [zdev](https://github.com/0ploy/zdev) template creates a small Express app that restarts on every change, served over HTTPS.
 
-## What's included
-
-- Node.js 26 (LTS, Alpine) with pnpm 12, built from `.zdev/Dockerfile`
-- Express 5 hello world app (ES modules), restarted on every change by `node --watch`
-- HTTPS at `https://<project>.<your zdev domain>` via zdev's shared router
-- File sync on macOS, with `node_modules` kept inside the container
-
-## Usage
+## Quickstart
 
 ```bash
 zdev create express my-app
@@ -17,54 +10,29 @@ cd my-app
 zdev start
 ```
 
-`zdev start` installs the dependencies and runs the app at `https://my-app.0ploy.dev` (with zdev's default domain; `zdev open` opens it).
+Or in the zdev desktop app: **New project** → *express*.
 
-In the zdev desktop app, **New project** (the + next to *This Mac*) does the same: choose *express*, a name and a folder, and the app creates and starts the project.
+Then the app runs at `https://my-app.0ploy.dev` (`0ploy.dev` is zdev's default domain; `zdev open` opens it).
 
-## How it works
+## Services
 
-This template ships its source (`app.js`, `package.json`), so there is nothing to scaffold. On every boot the container runs `pnpm install` and starts the app. Because the install happens at boot, a teammate can **clone the project and run `zdev start`**: dependencies, and any package changes pulled since, are installed automatically.
-
-Edit `app.js` on your machine and the change is live right away, no restart needed.
+| Service | What | Access |
+|---|---|---|
+| `app` | Node.js 26, pnpm 12, Express 5 (`node --watch app.js`) | the URL above, `zdev exec app sh` |
 
 ## Commands
 
-Project commands live in `.zdev/run/` and run with [`zdev run`](https://github.com/0ploy/zdev/blob/main/docs/project-commands.md):
-
 ```bash
-zdev run pnpm add <package>   # pnpm in the app container (add, remove, update, ...)
-zdev run                      # list the project's commands
+zdev run pnpm add <package>    # pnpm in the container
+zdev run                       # all project commands
 ```
 
-The everyday zdev commands:
+Edit `app.js` and reload: `node --watch` restarts the app.
 
-```bash
-zdev open                     # the app in the browser
-zdev logs app                 # the app's output
-zdev exec app sh              # a shell in the app container
-zdev stop                     # stop the project (zdev start brings it back)
-```
+## Further information
 
-## Project structure
+- **How it starts:** the template ships its source (`app.js`, `package.json`). Every `zdev start` runs `pnpm install` and starts the app, so a teammate who clones the project just runs `zdev start`.
+- **Image:** `.zdev/Dockerfile`: Node.js 26 with pnpm, pinned.
+- **Logs:** `zdev logs app`.
 
-```
-my-app/
-  .zdev/
-    config.yaml            # zdev project configuration
-    Dockerfile             # Node 26 + pnpm
-    run/
-      pnpm.toml            # zdev run pnpm ...
-  app.js                   # Express hello world
-  package.json             # Dependencies
-  pnpm-workspace.yaml      # pnpm settings (allows packages' build scripts)
-  .gitignore
-```
-
-## Requirements
-
-- [zdev](https://github.com/0ploy/zdev/blob/main/docs/installation.md) installed
-- Docker running (Docker Desktop, OrbStack or Colima)
-
-## Learn more
-
-Want to create your own template? See the [Template Authoring Guide](https://github.com/0ploy/zdev/blob/main/docs/templates.md).
+[Express docs](https://expressjs.com) · [zdev docs](https://github.com/0ploy/zdev) · [Template authoring guide](https://github.com/0ploy/zdev/blob/main/docs/templates.md)
