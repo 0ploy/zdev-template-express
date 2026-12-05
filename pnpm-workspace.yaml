@@ -1,0 +1,8 @@
+# pnpm v10+ reads project settings from this file (not .npmrc).
+#
+# dangerouslyAllowAllBuilds auto-approves native build scripts. pnpm blocks them
+# by default and, in the non-TTY boot path, aborts with ERR_PNPM_IGNORED_BUILDS
+# instead of prompting, which would fail the boot install. Express itself pulls
+# nothing that builds, but this keeps `pnpm install` working the moment you add a
+# dependency that ships a build script (esbuild, better-sqlite3, ...).
+dangerouslyAllowAllBuilds: true

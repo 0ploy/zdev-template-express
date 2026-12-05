@@ -7,27 +7,24 @@ info: |
 
   Express.js application.
 
-  Run `zdev setup` to install dependencies.
+  `zdev start` installs dependencies and runs it.
+  Add a package with `zdev run pnpm add <package>`.
 
 shared:
   router: true
 
 services:
   app:
-    image: node:22-alpine
-    command: >-
-      sh -c "corepack enable &&
-      if [ ! -f .setup-complete ]; then
-        echo 'Waiting for setup... Run: zdev setup';
-        while [ ! -f .setup-complete ]; do sleep 2; done;
-      fi;
-      pnpm install && exec pnpm start"
+    dockerfile: .zdev/Dockerfile
+    # This template ships its source, so there is nothing to scaffold: install
+    # deps at boot and run. zdev waits for the initial file sync before this
+    # command, so package.json is present.
+    command: sh -c "pnpm install && exec pnpm start"
     working_dir: /app
     volumes:
       - ${PROJECTPATH}:/app
     environment:
       NODE_ENV: development
-      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
       PORT: "3000"
     routing:
       port: 3000
@@ -37,4 +34,3 @@ mutagen:
     - node_modules
     - .pnpm-store
     - .zdev
-    - .setup-complete
